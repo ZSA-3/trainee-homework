@@ -6,6 +6,26 @@ from urllib.parse import urlsplit
 import database
 
 
+def read_title(headers, stream):
+    if headers.get_content_type() != "application/json":
+        raise ValueError("请使用 application/json 提交待办")
+
+    try:
+        length = int(headers.get("Content-Length", "0"))
+    except ValueError:
+        raise ValueError("Content-Length 必须是整数") from None
+    if not 0 < length <= 65536:
+        raise ValueError("请求体不能为空，且不能超过 64 KiB")
+
+    data = json.loads(stream.read(length).decode("utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("请提交 JSON 对象")
+    title = data.get("title")
+    if not isinstance(title, str) or not title.strip() or "\x00" in title:
+        raise ValueError("title 必须是非空字符串，且不能包含空字符")
+    return title.strip()
+
+
 class TodoHandler(BaseHTTPRequestHandler):
     def send_json(self, status, data):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -27,6 +47,27 @@ class TodoHandler(BaseHTTPRequestHandler):
             self.send_json(500, {"error": "读取待办失败"})
             return
         self.send_json(200, todos)
+
+    def do_POST(self):
+        url = urlsplit(self.path)
+        if url.path != "/todos":
+            self.send_json(404, {"error": "接口不存在"})
+            return
+        if url.query:
+            self.send_json(400, {"error": "新增待办请将数据放在请求体里"})
+            return
+
+        try:
+            title = read_title(self.headers, self.rfile)
+            todo = database.add_todo(title)
+        except (json.JSONDecodeError, UnicodeError, RecursionError):
+            self.send_json(400, {"error": "请提交有效的 UTF-8 JSON"})
+        except ValueError as error:
+            self.send_json(400, {"error": str(error)})
+        except sqlite3.Error:
+            self.send_json(500, {"error": "保存待办失败"})
+        else:
+            self.send_json(201, todo)
 
 
 if __name__ == "__main__":
