@@ -1,0 +1,12 @@
+# SQLite 本地数据和事务文件
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python 缓存与本地环境
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
