@@ -1,9 +1,25 @@
 import json
+import re
 import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 import database
+
+
+def read_keyword(query):
+    if not query:
+        return None
+    if re.search(r"%(?![0-9a-fA-F]{2})", query):
+        raise ValueError("无效的 URL 编码")
+    params = parse_qsl(query, keep_blank_values=True, errors="strict")
+    if len(params) != 1:
+        raise ValueError("只支持一个 q 参数")
+    name, value = params[0]
+    keyword = value.strip()
+    if name != "q" or not keyword or "\x00" in keyword:
+        raise ValueError("请提供非空的 q 参数")
+    return keyword
 
 
 def read_title(headers, stream):
@@ -42,9 +58,19 @@ class TodoHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            todos = database.list_todos()
+            keyword = read_keyword(url.query)
+            todos = database.list_todos(keyword)
+        except UnicodeError:
+            self.send_json(400, {"error": "请使用 UTF-8 编码"})
+            return
+        except ValueError as error:
+            self.send_json(400, {"error": str(error)})
+            return
         except sqlite3.Error:
             self.send_json(500, {"error": "读取待办失败"})
+            return
+        if keyword is not None and not todos:
+            self.send_json(404, {"error": "没有匹配的待办"})
             return
         self.send_json(200, todos)
 

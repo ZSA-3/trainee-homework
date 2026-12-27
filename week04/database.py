@@ -24,7 +24,15 @@ def add_todo(title):
         return {"id": cursor.lastrowid, "title": title}
 
 
-def list_todos():
+def list_todos(keyword=None):
     with closing(sqlite3.connect(DB_PATH)) as db:
-        rows = db.execute("SELECT id, title FROM todos ORDER BY id")
+        if keyword is None:
+            rows = db.execute("SELECT id, title FROM todos ORDER BY id")
+        else:
+            # instr 按字面查找，关键词里的 % 和 _ 也按普通字符匹配。
+            rows = db.execute("""
+                SELECT id, title FROM todos
+                WHERE instr(lower(title), lower(?)) > 0
+                ORDER BY id
+            """, (keyword,))
         return [{"id": row[0], "title": row[1]} for row in rows]
