@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <g id="spark" fill="#ffdc62" stroke="#22202b" stroke-width="2.2" stroke-linejoin="round">
+   <path d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z"/>
+  </g>
+  <g id="smile" fill="#22202b">
+   <ellipse cx="-9" cy="-3" rx="2.3" ry="4.3"/><ellipse cx="9" cy="-3" rx="2.3" ry="4.3"/>
+   <path d="M-6 5Q0 14 6 5" fill="none" stroke="#22202b" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <symbol id="hero" viewBox="0 0 372 152">
+  <g stroke-linecap="round" stroke-linejoin="round">
+   <path d="M9 103C35 54 94 80 72 103S23 70 109 49" fill="none" stroke="currentColor" stroke-dasharray="5 6" stroke-width="1.9"/>
+   <g transform="rotate(-8 116 47)" stroke="#22202b" stroke-width="2.7">
+    <path d="M93 39 153 23 111 68 109 50Z" fill="#9edbf8"/>
+    <path d="M110 50 153 23 119 55 111 68Z" fill="#639cea"/>
+    <path d="M119 55 153 23 136 65Z" fill="#ccedff"/>
+   </g>
+   <ellipse cx="239" cy="136" rx="78" ry="5" fill="#887cb4" opacity=".16"/>
+   <g fill="none" stroke="currentColor" stroke-width="3.6">
+    <path d="M199 86Q175 108 158 84M219 108l-7 22M248 109l6 22M269 80q23 12 37-12"/>
+    <path d="M158 84l-7-2m7 2-3-9m3 9 3-6"/>
+    <path fill="currentColor" d="M212 127q-13-1-14 7h15ZM253 127q15-2 16 7h-15Z"/>
+   </g>
+   <g transform="rotate(-9 232 73)" stroke="#22202b" stroke-width="3">
+    <rect x="192" y="25" width="86" height="91" rx="12" fill="#8067ec"/>
+    <rect x="186" y="21" width="86" height="91" rx="11" fill="#b9a7ff"/>
+    <path fill="#fffefa" d="M186 44h86v46q0 21-21 21h-54q-11 0-11-11Z"/>
+    <path d="M249 111q7-5 6-15 12 2 17-9" fill="#d6caff"/>
+    <path d="M201 15v14m18-14v14m19-14v14m18-14v14" stroke-width="5"/>
+    <use href="#smile" transform="translate(229 74) scale(1.45)" stroke="none"/>
+    <path d="M201 79h6m43 0h6" stroke="#ffa297" stroke-width="5.5"/>
+   </g>
+   <g transform="rotate(26 307 65)" stroke="#22202b" stroke-width="2.8">
+    <rect x="298" y="23" width="18" height="69" rx="5" fill="#ffa89d"/>
+    <path fill="#ffdb61" d="M298 35h18v51l-9 18-9-18Z"/>
+    <path fill="#fff6e9" d="m298 86 5-3 5 4 4-4 4 3-9 18Z"/>
+    <path d="M307 43v34" stroke="#e78c3a" stroke-width="2"/>
+    <path d="m304 98 3 6 3-6Z" fill="#22202b"/>
+   </g>
+   <g stroke="#22202b" fill="white" stroke-width="2.5"><path d="M293 78q-4-9 3-14 3-9 8-6l-1 5q12 0 5 11-3 8-15 4Z"/></g>
+   <use href="#spark" transform="translate(118 113) scale(1.2)"/>
+   <use href="#spark" transform="translate(347 87) scale(.81)"/>
+   <use href="#spark" transform="translate(283 16) scale(.64)"/>
+   <path d="m169 26-7-9m4 19-10-2M323 123l6-9m-1 14 12-1" stroke="currentColor" stroke-width="2.8"/>
+  </g>
+ </symbol>
+ <symbol id="flower" viewBox="0 0 100 92">
+  <g transform="rotate(13 50 46)" stroke="#242029" stroke-width="2.4" stroke-linejoin="round">
+   <path fill="#fffdf7" d="M39 20C40 1 64 1 65 22 83 10 96 31 80 43 101 51 88 75 72 67 74 88 48 91 46 72 31 89 11 69 26 55 4 52 7 27 28 33 20 14 34 12 39 20Z"/>
+   <circle cx="51" cy="45" r="21" fill="#ffce45"/>
+   <use href="#smile" transform="translate(51 46)" stroke="none"/>
+  </g>
+  <use href="#spark" transform="translate(12 18) scale(.54)"/>
+ </symbol>
+ <symbol id="planet" viewBox="0 0 100 92">
+  <g transform="rotate(-20 50 46)" stroke="#242029" stroke-width="2.4" stroke-linejoin="round">
+   <circle cx="50" cy="46" r="31" fill="#faf6ff"/>
+   <path d="M21 36C-19 43 5 61 50 61S119 43 79 36L81 42C98 48 62 50 50 50S2 48 19 42Z" fill="#b491fa"/>
+   <path d="M30 62q14 5 41 2-21 22-41-2Z" stroke="none" fill="#e0d6fc"/>
+   <use href="#smile" transform="translate(51 35) scale(.81)" stroke="none"/>
+  </g>
+  <use href="#spark" transform="translate(18 15) scale(.72)"/>
+  <use href="#spark" transform="translate(83 71) scale(.55)"/>
+ </symbol>
+ <symbol id="cloud" viewBox="0 0 100 92">
+  <g stroke="#242029" stroke-width="2.5" transform="rotate(7 50 46)">
+   <path d="M31 71C6 71 3 36 24 34 27 5 66 8 68 30 94 25 106 70 73 70Z" fill="#fff"/>
+   <use href="#smile" transform="translate(51 49)" stroke="none"/>
+  </g>
+  <use href="#spark" transform="translate(81 18) scale(.67)"/>
+ </symbol>
+ <symbol id="star" viewBox="0 0 100 92">
+  <path d="M49 13Q58 1 62 21l3 12 18 3q17 3 3 14L71 60l1 15q1 16-13 6L46 69 30 76q-16 6-10-9l6-17L14 37Q3 24 20 25l18 1Z" fill="#ffe371" stroke="#242029" stroke-width="2.6"/>
+  <use href="#smile" transform="translate(50 46) rotate(12)"/>
+ </symbol>
+ <symbol id="heart" viewBox="0 0 100 92">
+  <path d="M54 78Q-1 52 14 24C22 10 37 10 47 23 67-9 109 23 77 57Z" fill="#ffa8bc" stroke="#242029" stroke-width="2.6"/>
+  <use href="#smile" transform="translate(51 40) rotate(-9)"/>
+  <use href="#spark" transform="translate(85 60) scale(.6)"/>
+ </symbol>
+ <symbol id="coffee" viewBox="0 0 100 92">
+  <g stroke="#5a5378" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+   <path d="M28 36h40v13q0 21-19 21T28 49Z" fill="#e5dcff"/>
+   <path d="M68 40q20-3 12 10-4 6-12 6M24 71h51M42 26q-5-5 1-12m10 12q-5-5 1-12"/>
+   <path d="M41 48v2m13-2v2m-10 5q4 4 7 0" stroke-width="3"/>
+  </g>
+ </symbol>
+</svg>
